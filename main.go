@@ -32,7 +32,7 @@ const (
 
 type config struct {
 	EmbedEndpoint     string
-	EmbedModelID      string
+	EmbedModelName    string
 	EmbedAuthToken    string
 	VectorField       string
 	ClusterConnStr    string
@@ -466,7 +466,7 @@ func worker(
 func loadConfig() (config, error) {
 	required := []string{
 		"EMBED_ENDPOINT",
-		"EMBED_MODEL_ID",
+		"EMBED_MODEL_NAME",
 		"EMBED_AUTH_TOKEN",
 		"CB_CONN_STR",
 		"CB_USERNAME",
@@ -495,7 +495,7 @@ func loadConfig() (config, error) {
 	}
 
 	cfg.EmbedEndpoint = os.Getenv("EMBED_ENDPOINT")
-	cfg.EmbedModelID = os.Getenv("EMBED_MODEL_ID")
+	cfg.EmbedModelName = os.Getenv("EMBED_MODEL_NAME")
 	cfg.EmbedAuthToken = os.Getenv("EMBED_AUTH_TOKEN")
 	cfg.ClusterConnStr = os.Getenv("CB_CONN_STR")
 	cfg.ClusterUsername = os.Getenv("CB_USERNAME")
@@ -537,7 +537,7 @@ func loadConfig() (config, error) {
 func getEmbedding(ctx context.Context, httpClient *http.Client, cfg config, question string) ([]float64, time.Duration, error) {
 	body := map[string]any{
 		"input": []string{question},
-		"model": cfg.EmbedModelID,
+		"model": cfg.EmbedModelName,
 	}
 	payload, err := json.Marshal(body)
 	if err != nil {
